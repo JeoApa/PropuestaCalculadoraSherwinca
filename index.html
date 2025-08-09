@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sherwin Williams — Calculadora de Mezclas a Granel</title>
+  <style>
+    :root {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial;
+      line-height: 1.35;
+      --color-primary: #0b63ff;
+      --color-bg: #f6f8fa;
+      --color-text: #0b1726;
+      --color-muted: #6b7280;
+      --radius: 10px;
+    }
+    body {
+      margin: 0;
+      background: var(--color-bg);
+      color: var(--color-text);
+    }
+    header {
+      background: var(--color-primary);
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    header h1 {
+      font-size: 1.4rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      padding: 0;
+      margin: 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.3s ease;
+    }
+    nav a:hover {
+      opacity: 0.7;
+    }
+    .hero {
+      background: url('https://images.unsplash.com/photo-1508898578281-774ac4893c0f') center/cover no-repeat;
+      color: rgb(48, 44, 44);
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .hero h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .container {
+      max-width: 900px;
+      margin: -40px auto 0;
+      background: #fff;
+      padding: 18px;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 20px rgba(12,20,30,0.08);
+    }
+    p.lead {
+      margin: 0 0 14px;
+      color: #374151;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #e6e9ee;
+      border-radius: 6px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 4px rgba(11,99,255,0.4);
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+    .full {
+      grid-column: 1/-1;
+    }
+    button {
+      background: var(--color-primary);
+      color: #fff;
+      border: 0;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+    button:hover {
+      background: #094dcc;
+      transform: translateY(-1px);
+    }
+    .muted {
+      color: var(--color-muted);
+      font-size: 0.85rem;
+    }
+    .result {
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+    pre {
+      white-space: pre-wrap;
+      margin: 0;
+      font-family: monospace;
+    }
+    .small {
+      font-size: 0.85rem;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    footer {
+      background: var(--color-primary);
+      color: white;
+      text-align: center;
+      padding: 12px;
+      font-size: 0.85rem;
+      margin-top: 40px;
+    }
+    @media (max-width:760px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      nav ul {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎨 Sherwin Williams</h1>
+    <nav>
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Calculadora</a></li>
+        <li><a href="#">Productos</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Calculadora de Mezclas a Granel</h2>
+    <p>Precisión profesional para tus trabajos de pintura</p>
+  </section>
+
+  <main class="container">
+    <p class="lead">Ingresa la relación de mezcla (ej. 4:1:1), el producto principal y la cantidad a despachar (fracciones de galón o onzas). 1 galón = 128 oz.</p>
+
+    <!-- Aquí comienza tu código original de inputs y lógica -->
+    <div class="grid">
+      <!-- Componente principal -->
+<div>
+  <label>Nombre del componente principal</label>
+  <select id="nameA">
+    <option value="">Ingresar manualmente</option>
+    <option>Color Bicapa Ultra 7000</option>
+    <option>Estabilizadores de Color ULTRA</option>
+    <option>Color ExcelBase Monocapa</option>
+    <option>Color ExcelBase Bicapa Serie 25000</option>
+    <option>P30 Base Specta Prime – Blanco P30W</option>
+    <option>CC939 Performance Plus Clearcoat</option>
+    <option>EBT4000 CLEARCOAT 2K</option>
+  </select>
+</div>
+
+<!-- Segundo componente -->
+<div>
+  <label>Nombre del componente B</label>
+  <select id="nameB">
+    <option value="">Ingresar manualmente</option>
+    <option>UH80 Catalizador Bajo en VOC</option>
+    <option>Reductor para Climas Frescos</option>
+    <option>EBH7211 Catalizador Universal ExcelBase</option>
+    <option>Estabilizadores de Color ULTRA</option>
+  </select>
+</div>
+
+<!-- Tercer componente -->
+<div>
+  <label>Nombre del componente C</label>
+  <select id="nameC">
+    <option value="">Ingresar manualmente</option>
+    <option>R8KSA1</option>
+    <option>UH80 Catalizador Bajo en VOC</option>
+  </select>
+</div>
+
+
+      <div>
+        <label>Relación de mezcla (Partes) — formato: A:B:C</label>
+        <div class="row">
+          <input id="partA" type="number" min="0" value="4" />
+          <input id="partB" type="number" min="0" value="1" />
+          <input id="partC" type="number" min="0" value="1" />
+        </div>
+      </div>
+
+      <div>
+        <label>Cantidad a despachar (elige tipo)</label>
+        <select id="unitSelect">
+          <option value="1/64">1/64 galón</option>
+          <option value="1/32">1/32 galón</option>
+          <option value="1/16">1/16 galón</option>
+          <option value="1/8">1/8 galón</option>
+          <option value="1/4">1/4 galón</option>
+          <option value="1/2">1/2 galón</option>
+          <option value="1">1 galón</option>
+          <option value="oz">Onzas (oz)</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Cantidad (número de unidades de la fracción seleccionada)</label>
+        <input id="unitCount" type="number" min="0" value="1" />
+      </div>
+
+      <div class="full">
+        <label>Opción: ingresar onzas directamente (si quieres usar oz escribelas aquí — sobreescribe selección anterior)</label>
+        <input id="directOz" type="number" min="0" placeholder="Ej: 64 para 1/2 gal" />
+        <p class="muted small">Si escribes un valor en onzas, la calculadora usará ese total en oz y no la fracción. Si lo dejas vacío, usará la fracción seleccionada.</p>
+      </div>
+
+      <div class="full controls">
+        <button id="calcBtn">Calcular mezcla</button>
+        <button id="copyBtn" type="button">Copiar resultado</button>
+        <button id="resetBtn" type="button">Restablecer</button>
+      </div>
+
+      <div class="full result" id="resultBox" aria-live="polite">
+        <strong>Resultado:</strong>
+        <div id="resultsArea"><p class="muted">Aún no hay cálculos — presiona "Calcular mezcla".</p></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 JeoApa — Derechos reservados sobre la idea de la página.
+  </footer>
+
+  <script>
+    /* Tu JS original completo sin cambios */
+    const GAL_OZ = 128;
+    const FRACTIONS = [1,2,4,8,16,32,64];
+
+    function fractionToOz(frStr, count){
+      if(frStr === 'oz') return count;
+      if(frStr === '1') return GAL_OZ * count;
+      const parts = frStr.split('/');
+      if(parts.length===2){
+        const denom = Number(parts[1]);
+        if(isNaN(denom) || denom===0) return 0;
+        return (GAL_OZ / denom) * count;
+      }
+      return 0;
+    }
+    function toFractionalGallonsParts(ounces){
+      let remainingOz = Math.round(ounces * 100) / 100;
+      const parts = [];
+      for(const denom of FRACTIONS){
+        const unitOz = GAL_OZ / denom;
+        const cnt = Math.floor(remainingOz / unitOz + 1e-9);
+        if(cnt>0){
+          parts.push({denom,cnt});
+          remainingOz = Math.round((remainingOz - cnt*unitOz) * 100) / 100;
+        }
+      }
+      const remainderOz = Math.round(remainingOz * 100) / 100;
+      return {parts,remainderOz};
+    }
+    function formatFractionParts(parts){
+      if(parts.length===0) return '0';
+      return parts.map(p => `${p.cnt} × 1/${p.denom}`).join(' + ');
+    }
+    function formatOunces(oz){
+      if(Math.abs(oz - Math.round(oz)) < 1e-9) return `${Math.round(oz)} oz`;
+      return `${oz.toFixed(2)} oz`;
+    }
+
+    const calcBtn = document.getElementById('calcBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const resultsArea = document.getElementById('resultsArea');
+
+    calcBtn.addEventListener('click', ()=>{
+      const nameA = document.getElementById('nameA').value.trim() || 'Componente A';
+      const nameB = document.getElementById('nameB').value.trim() || 'Componente B';
+      const nameC = document.getElementById('nameC').value.trim() || 'Componente C';
+      const partA = Number(document.getElementById('partA').value) || 0;
+      const partB = Number(document.getElementById('partB').value) || 0;
+      const partC = Number(document.getElementById('partC').value) || 0;
+      const unitSel = document.getElementById('unitSelect').value;
+      const unitCount = Number(document.getElementById('unitCount').value) || 0;
+      const directOz = document.getElementById('directOz').value;
+
+      if(partA + partB + partC <= 0){
+        resultsArea.innerHTML = '<p class="muted">La suma de las partes debe ser mayor que 0.</p>';
+        return;
+      }
+      let principalOz;
+      if(directOz !== ''){
+        principalOz = Number(directOz);
+        if(isNaN(principalOz) || principalOz<0){ resultsArea.innerHTML = '<p class="muted">Ingresa un número de onzas válido.</p>'; return; }
+      } else {
+        principalOz = fractionToOz(unitSel, unitCount);
+      }
+      if(principalOz <= 0){
+        resultsArea.innerHTML = '<p class="muted">La cantidad del componente principal debe ser mayor que 0.</p>';
+        return;
+      }
+      const totalParts = partA + partB + partC;
+      const baseUnitOz = principalOz / partA;
+      const amtB = baseUnitOz * partB;
+      const amtC = baseUnitOz * partC;
+      const repPrincipal = toFractionalGallonsParts(principalOz);
+      const repB = toFractionalGallonsParts(amtB);
+      const repC = toFractionalGallonsParts(amtC);
+
+      const html = [];
+      html.push(`<p><strong>Despacho — ${escapeHtml(nameA)}</strong></p>`);
+      html.push(`<div class="small">Cantidad despachada (principal): ${formatOunces(principalOz)} — ${(principalOz/GAL_OZ).toFixed(6)} gal</div>`);
+      html.push(`<div class="small">Fracciones: ${repPrincipal.parts.length? formatFractionParts(repPrincipal.parts) : '0'}${repPrincipal.remainderOz ? ` + ${repPrincipal.remainderOz} oz` : ''}</div>`);
+      html.push(`<p class="muted small">Nota: esta es la cantidad del componente principal que estás despachando.</p>`);
+      html.push(`<p><strong>${escapeHtml(nameB)} — adicional</strong></p>`);
+      html.push(`<div class="small">Total requerido: ${formatOunces(amtB)} — ${(amtB/GAL_OZ).toFixed(6)} gal</div>`);
+      html.push(`<div class="small">Fracciones: ${repB.parts.length? formatFractionParts(repB.parts) : '0'}${repB.remainderOz ? ` + ${repB.remainderOz} oz` : ''}</div>`);
+      html.push(`<p><strong>${escapeHtml(nameC)} — adicional</strong></p>`);
+      html.push(`<div class="small">Total requerido: ${formatOunces(amtC)} — ${(amtC/GAL_OZ).toFixed(6)} gal</div>`);
+      html.push(`<div class="small">Fracciones: ${repC.parts.length? formatFractionParts(repC.parts) : '0'}${repC.remainderOz ? ` + ${repC.remainderOz} oz` : ''}</div>`);
+      html.push(`<hr/><div class="small muted">Relación usada: ${partA}:${partB}:${partC} — 1 parte = ${baseUnitOz.toFixed(2)} oz (referencia para los componentes adicionales).</div>`);
+      resultsArea.innerHTML = html.join('');
+    });
+    copyBtn.addEventListener('click', ()=>{
+      const text = resultsArea.innerText || '';
+      if(!text){ alert('No hay resultado para copiar.'); return; }
+      navigator.clipboard.writeText(text).then(()=>{
+        alert('Resultado copiado al portapapeles.');
+      },()=>{ alert('No se pudo copiar. Tu navegador podría no permitir copiar desde aquí.'); });
+    });
+    resetBtn.addEventListener('click', ()=>{
+      document.getElementById('nameA').value = 'Pintura';
+      document.getElementById('nameB').value = 'Reductor';
+      document.getElementById('nameC').value = 'Catalizador';
+      document.getElementById('partA').value = 4;
+      document.getElementById('partB').value = 1;
+      document.getElementById('partC').value = 1;
+      document.getElementById('unitSelect').value = '1/2';
+      document.getElementById('unitCount').value = 1;
+      document.getElementById('directOz').value = '';
+      resultsArea.innerHTML = '<p class="muted">Aún no hay cálculos — presiona "Calcular mezcla".</p>';
+    });
+    function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  </script>
+</body>
+</html>
